@@ -1,0 +1,12 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "ShieldLite: compile",
+      "type": "shell",
+      "command": "javac -d out src/ShieldLite.java",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": "$javac"
+    }
+  ]
+}

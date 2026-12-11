@@ -1,0 +1,39 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "ShieldLite: scan folder",
+      "request": "launch",
+      "mainClass": "ShieldLite",
+      "args": ["scan", "${input:scanPath}"]
+    },
+    {
+      "type": "java",
+      "name": "ShieldLite: scan + quarantine",
+      "request": "launch",
+      "mainClass": "ShieldLite",
+      "args": ["scan", "${input:scanPath}", "--quarantine"],
+      "console": "integratedTerminal"
+    },
+    {
+      "type": "java",
+      "name": "ShieldLite: check URL",
+      "request": "launch",
+      "mainClass": "ShieldLite",
+      "args": ["url", "${input:link}"]
+    },
+    {
+      "type": "java",
+      "name": "ShieldLite: check message file",
+      "request": "launch",
+      "mainClass": "ShieldLite",
+      "args": ["text", "${input:messageFile}"]
+    }
+  ],
+  "inputs": [
+    { "id": "scanPath", "type": "promptString", "description": "File or folder to scan", "default": "${userHome}/Downloads" },
+    { "id": "link", "type": "promptString", "description": "URL to check" },
+    { "id": "messageFile", "type": "promptString", "description": "Path to a .txt email/SMS" }
+  ]
+}
